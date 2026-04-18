@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Events</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+.event{
+border:1px solid gray;
+padding:10px;
+margin:10px;
+}
+
+.details{
+display:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="event">
+<h3>Tech Conference</h3>
+<p>Date: July 20</p>
+
+<button class="toggleBtn">Show Details</button>
+
+<div class="details">
+<p>AI and Cloud Computing Conference</p>
+<button class="registerBtn">Register</button>
+</div>
+</div>
+
+<div class="event">
+<h3>Music Festival</h3>
+<p>Date: August 10</p>
+
+<button class="toggleBtn">Show Details</button>
+
+<div class="details">
+<p>Live band performances</p>
+<button class="registerBtn">Register</button>
+</div>
+</div>
+
+<div class="event">
+<h3>Startup Meetup</h3>
+<p>Date: September 5</p>
+
+<button class="toggleBtn">Show Details</button>
+
+<div class="details">
+<p>Networking with entrepreneurs</p>
+<button class="registerBtn">Register</button>
+</div>
+</div>
+
+<script>
+
+$(document).ready(function(){
+
+$(".toggleBtn").click(function(){
+
+let eventDiv = $(this).parent();
+
+eventDiv.find(".details").slideToggle();
+
+if($(this).text()=="Show Details"){
+$(this).text("Hide Details");
+}
+else{
+$(this).text("Show Details");
+}
+
+$(".event").css("background","white");
+
+eventDiv.css("background","#d4f1f9");
+
+eventDiv.find("h3").css("color","blue");
+
+let title = eventDiv.find("h3").text();
+
+alert("Event Selected: "+title);
+
+});
+
+$(".registerBtn").click(function(){
+
+let title = $(this).closest(".event").find("h3").text();
+
+window.location.href = "register.html?event="+encodeURIComponent(title);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
